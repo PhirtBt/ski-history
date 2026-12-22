@@ -1,0 +1,9 @@
+node_modules/
+# Exports personnels : ne jamais les mettre dans le dépôt
+*.gpx
+*.kml
+*.tcx
+*.skiz
+ski-history-*.json
+ski-history-*.csv
+/exports/

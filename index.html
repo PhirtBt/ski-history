@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Ski History</title>
+<meta name="description" content="Ton historique EXA Ski Tracker, saison par saison.">
+<meta name="theme-color" content="#E8EFF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1C2A" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Ski History</h1>
+  <button class="primary" id="open-import">Importer</button>
+</header>
+<main id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="import" aria-labelledby="import-title">
+  <form id="import-form">
+    <h2 id="import-title">Importer depuis Ski Tracker</h2>
+    <p>Dans Ski Tracker, ouvre une journée depuis l’historique, touche Partager, puis copie le texte. Tu peux coller plusieurs journées d’un coup.</p>
+    <label for="import-text">Texte partagé</label>
+    <textarea id="import-text" rows="8" placeholder="Mes données de l’application EXA Ski Tracker, …"></textarea>
+    <button type="button" id="paste">Coller depuis le presse-papiers</button>
+    <label for="import-files">Ou des fichiers (textes partagés, sauvegarde Ski History)</label>
+    <input type="file" id="import-files" multiple>
+    <div id="import-result" role="alert"></div>
+    <div class="actions">
+      <button type="button" data-close>Fermer</button>
+      <button class="primary">Importer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="day" aria-labelledby="day-title"><div id="day-body"></div></dialog>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
